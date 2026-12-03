@@ -35,8 +35,22 @@ Every command only changes what differs from this repository, and accepts `-n`/`
 It doesn't need editing, except to add a channel (an `input`).
 Since `packages/flake.lock` pins the versions, every machine gets the same ones: commit it after `upgrade-packages`.
 
-- Undo the last Nix change: `nix profile rollback`
+- Undo the last Nix change: `nix profile rollback` (or `nix profile history`, then `nix profile rollback --to <generation>`)
 - Move to a new NixOS stable release: change the `stable` input URL in `packages/flake.nix`, then `./install.py upgrade-packages`
+
+What isn't automatic:
+- Homebrew packages installed by hand but not declared are only listed by `./install.py packages`, never removed: declare them in `packages.toml` or `brew uninstall` them.
+- Removing a dotfile from `install.py` leaves its symlink in `~`: delete it by hand.
+- `./install.py gc` deletes the Nix profile history older than 30 days: `nix profile rollback` can't go back further afterwards.
+
+## To do
+
+- [ ] Personal laptop: add its `[hosts.<name>]` to `packages/packages.toml`, then follow [On a new machine](#on-a-new-machine). Until then, `./install.py packages` fails on it.
+- [ ] Run `./install.py upgrade-packages` and commit `packages/flake.lock`: the channels are still at the versions pinned during the migration (2026-11-04).
+- [ ] Work laptop: declare or uninstall the undeclared Homebrew packages (`bats-core`, `d2`, `node`, `pandoc`, `parallel`).
+- [ ] `./install.py gc`, once a rollback to before the migration is no longer needed.
+- [ ] jhomemanager: delete the symlinks of dotfiles removed from `install.py`.
+- [ ] jhomemanager: skip `eget` when the installed binary is already the latest release (it calls the GitHub API on every run).
 
 ## Common issues
 
