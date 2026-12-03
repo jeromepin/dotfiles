@@ -18,7 +18,7 @@ alias s="sshrc -A -l root"
 alias vim="nvim"
 alias pip="python3 -m pip"
 alias delta="delta --side-by-side --line-numbers"
-alias gcm="git checkout master"
+alias gcm='git checkout (git symbolic-ref refs/remotes/origin/HEAD --short | string replace origin/ "")'
 alias dotfiles="cd $HOME/git/github/jeromepin/dotfiles"
 
 # ctrl-e shows a list of repositories found in ~/git/github and cd on the selected one
