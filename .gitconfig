@@ -44,7 +44,7 @@
     newNormal = green bold
     newHighlight = green bold 22
 [commit]
-    verbose = false
+    verbose = true
 [core]
     whitespace = -trailing-space
     editor = hx
